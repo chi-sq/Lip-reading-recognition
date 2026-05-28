@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(conda run *)",
+      "Bash(python *)",
+      "Bash(pip *)",
+      "Bash(python3 *)",
+      "Bash(npm *)",
+      "Bash(yarn *)",
+      "Bash(pip3 *)",
+      "Bash(python -m *)",
+      "Bash(python3 -m *)",
+      "Bash(conda run -n *)",
+      "Bash(conda run --name *)",
+      "Bash(conda run --prefix *)",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "Bash(python3 -m pip *)",
+      "Bash(python -m pip *)",
+      "Bash(python3 -m pip3 *)",
+      "Bash(python -m pip3 *)",
+      "Bash(ls *)",
+      "Bash(cd *)"
+    ]
+  }
+}

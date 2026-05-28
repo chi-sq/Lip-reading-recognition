@@ -1,0 +1,37 @@
+model:
+  encoder:
+    input_size: [96, 96]
+    in_channels: 1
+    clip_length: 75
+    feature_dim: 512
+
+  decoder:
+    hidden_dim: 256
+    num_layers: 4
+    num_heads: 4
+    conv_kernel_size: 31
+    dropout: 0.1
+    num_pinyin_tokens: 420
+
+  lm:
+    model_name: "bert-base-chinese"
+    beam_size: 5
+
+data:
+  fps: 25
+  clip_duration: 3
+  lip_size: [96, 96]
+  lrw1000_path: "data/LRW-1000"
+  cmlr_path: "data/CMLR"
+
+training:
+  batch_size: 4
+  learning_rate: 0.0001
+  num_epochs: 50
+  warmup_steps: 1000
+  device: "mps"
+
+inference:
+  device: "mps"
+  real_time_fps: 25
+  confidence_threshold: 0.6
