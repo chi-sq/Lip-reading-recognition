@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 from src.utils.config import load_config
 from src.utils.dataset import LipReadingDataset
 from src.utils.pinyin_tokenizer import PinyinTokenizer
-from src.utils.trainer import LipReadingTrainer
+from src.utils.trainer import LipReadingTrainer, pad_collate
 from src.inference.pipeline import LipReadingModel
 
 
@@ -43,6 +43,7 @@ def main():
         batch_size=config.training.batch_size,
         shuffle=True,
         num_workers=0,
+        collate_fn=pad_collate,
     )
 
     model = LipReadingModel(config)
